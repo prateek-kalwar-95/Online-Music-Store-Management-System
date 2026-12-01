@@ -100,6 +100,7 @@ async function run() {
 
   // 5. Catalog Search & Filtering
   let unpurchasedTrackId = '';
+  let unpurchasedTrackPrice = 0;
   let purchasedTrackId = '';
   await check('5. PostgreSQL catalog search & filtering', async () => {
     const { data: allTracks, error } = await anon
@@ -109,12 +110,16 @@ async function run() {
     assert.equal(error, null);
     assert.ok((allTracks?.length ?? 0) >= 24);
 
-    // Find a track cust1 does not yet own ("Paper Lanterns") and one they own ("Neon Velvet")
-    const pTrack = allTracks!.find((t) => t.title === 'Neon Velvet');
-    const uTrack = allTracks!.find((t) => t.title === 'Paper Lanterns');
-    assert.ok(pTrack && uTrack);
+    // Query cust1's existing entitlements so the test is idempotent across multiple runs
+    const { data: owned } = await cust1.from('purchased_music').select('music_id');
+    const ownedIds = new Set((owned ?? []).map((o) => o.music_id));
+
+    const pTrack = allTracks!.find((t) => ownedIds.has(t.id));
+    const uTrack = allTracks!.find((t) => !ownedIds.has(t.id));
+    assert.ok(pTrack && uTrack, 'Need at least one owned and one unowned track for cust1');
     purchasedTrackId = pTrack.id;
     unpurchasedTrackId = uTrack.id;
+    unpurchasedTrackPrice = Number(uTrack.price);
   });
 
   // 6. Empty Cart Rejection
@@ -150,7 +155,7 @@ async function run() {
     const { data: totalData, error: totalErr } = await cust1.rpc('get_cart_total');
     assert.equal(totalErr, null);
     assert.equal(totalData.item_count, 2);
-    assert.equal(Number(totalData.total_amount), 178); // Paper Lanterns is ₹89 * 2 = ₹178
+    assert.equal(Number(totalData.total_amount), unpurchasedTrackPrice * 2);
   });
 
   // 8. Transactional Order Creation + Idempotency
@@ -162,7 +167,7 @@ async function run() {
     });
     assert.equal(e1, null);
     assert.equal(ord1.order_status, 'PENDING_PAYMENT');
-    assert.equal(Number(ord1.total_amount), 178);
+    assert.equal(Number(ord1.total_amount), unpurchasedTrackPrice * 2);
     testOrderId = ord1.order_id;
 
     // Replay same key should return existing order without error or duplicate

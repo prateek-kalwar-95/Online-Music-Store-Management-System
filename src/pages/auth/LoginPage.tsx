@@ -22,8 +22,9 @@ type LoginFormValues = z.infer<typeof loginSchema>;
 export function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
-  const refreshProfile = useAuthStore((s) => s.refreshProfile);
+  const setSession = useAuthStore((s) => s.setSession);
   const [submitting, setSubmitting] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
 
   const {
     register,
@@ -37,10 +38,11 @@ export function LoginPage() {
 
   const onSubmit = async (values: LoginFormValues) => {
     setSubmitting(true);
+    setAuthError(null);
     try {
-      await signInWithEmail(values.email, values.password);
-      // Small delay for store listener or manual refresh
-      const profile = await refreshProfile();
+      const data = await signInWithEmail(values.email.trim(), values.password);
+      await setSession(data.session);
+      const profile = useAuthStore.getState().profile;
       toast.success('Welcome back to MusicVault');
       if (fromPath && fromPath !== '/login') {
         navigate(fromPath, { replace: true });
@@ -50,7 +52,9 @@ export function LoginPage() {
         navigate('/', { replace: true });
       }
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : 'Invalid login credentials');
+      const msg = err instanceof Error ? err.message : 'Invalid login credentials';
+      setAuthError(msg);
+      toast.error(msg);
     } finally {
       setSubmitting(false);
     }
@@ -69,6 +73,11 @@ export function LoginPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
+          {authError && (
+            <div className="mb-4 rounded-lg border border-red-500/40 bg-red-950/50 px-3 py-2.5 text-xs text-red-200">
+              {authError}
+            </div>
+          )}
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <div className="space-y-1.5">
               <Label htmlFor="email">Email Address</Label>
