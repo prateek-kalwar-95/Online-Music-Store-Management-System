@@ -1,0 +1,206 @@
+Software Project Management Plan for “Online Music Store Management System”
+Introduction
+The Online Music Store Management System (OMSMS) is a web-based application designed to simplify and automate the process of purchasing digital music. The system allows customers to register, browse music catalogs, search for songs and albums, manage shopping carts, place orders, make online payments, and download purchased music.
+Administrators can manage music catalogs, customer accounts, orders, payment transactions, and reports. The system aims to reduce manual effort, improve transaction accuracy, and provide a secure, reliable, and user-friendly music purchasing experience.
+Project Overview
+The Online Music Store Management System provides a centralized platform for managing digital music sales and related activities. Customers can browse available songs, albums, artists, and genres and select music according to their preferences. Selected music items can be added to a shopping cart before proceeding to checkout and payment.
+The system integrates a payment gateway to process and verify customer payments. After successful payment, customers can access and download their purchased music. Administrators are responsible for maintaining music records, managing customer information, monitoring orders, and generating reports.
+The proposed system aims to improve accessibility, security, efficiency, and customer satisfaction. Future enhancements may include AI-based music recommendations, subscription-based streaming, mobile applications, personalized playlists, and advanced sales analytics.
+Project Deliverables
+1. Preliminary Project Plan21.09.2026
+2. Requirements Specification12.10.2026
+3. Analysis [Object model, Dynamic model, and User interface]22.10.2026
+4. Architecture Specification30.10.2026
+5. Component/Object Specification11.11.2026
+6. Source Code12.11.2026 – 27.01.2027
+7. Test Plan 28.01.2027 – 03.02.2027
+8. Final Product Demo04.02.2027 – 08.02.2027
+Evolution of this document
+This document will be updated as the project progresses. Updates should be expected in the following sections:
+References - updated as necessary.
+Definitions, acronyms, and abbreviations - updated as necessary.
+Organizational Structure will be updated as the team leaders are assigned for each phase.
+Technical Process - this section will be revised appropriately as the requirements and design decisions become clearer.
+Schedule – as the project progresses, the schedule will be updated accordingly.
+Revision History
+Revision
+Date
+Updated By
+Update Comments
+0.1
+29.11.2026
+Prateek Kalwar
+First Draft
+0.2
+01.12.2026
+Prateek Kalwar
+Second Draft/Final Draft
+References
+Online Music Store Management System – Software Requirements Specification (SRS).
+Online Music Store Management System – DFD and Data Dictionary.
+Ian Sommerville, Software Engineering, 10th Edition, Pearson.
+Roger S. Pressman and Bruce R. Maxim, Software Engineering: A Practitioner's Approach, 8th Edition.
+Kenneth E. Kendall and Julie E. Kendall, Systems Analysis and Design, 10th Edition.
+StarUML Documentation – https://docs.staruml.io/
+IEEE Software Project Management Plan guidelines.
+Definitions, Acronyms, and Abbreviations
+OMSMS – Online Music Store Management SystemSPMP – Software Project Management PlanSRS – Software Requirements SpecificationUML – Unified Modeling LanguageDFD – Data Flow DiagramAD – Architectural DesignADD – Architectural Design DocumentATP – Acceptance Test PlanDBMS – Database Management SystemCM – Configuration ManagementDD – Detailed DesignDDD – Detailed Design DocumentITP – Integration Test PlanPM – Project ManagerQAM – Quality Assurance ManagerSCMP – Software Configuration Management PlanSQA – Software Quality AssuranceSQAP – Software Quality Assurance PlanSR – Software RequirementsSRD – Software Requirements DocumentSTD – Software Transfer DocumentSTP – Software Test PlanSUM – Software User ManualSVVP – Software Verification and Validation PlanUTP – Unit Test PlanAPI – Application Programming InterfaceTBD – To Be Decided
+Project Organization
+Process Model
+The process used for this project will be a V-model such that each stage of the model allows us to do testing after completing a phases. Referring to the diagram below, each phase is tested after completion.
+Organizational Structure
+Team Members –
+Upama Lata
+Prateek Kalwar
+Shreya Singh
+Smita Gupta
+Name
+Organization/
+Position
+Contact Information
+Upama Lata
+OMSMS System Project Manager
+upamalata@gmail.com
+6290971873
+Prateek Kalwar
+OMSMS System Business Analyst
+prateek@gmail.com
+7980905937
+Shreya Singh
+Full Stack designer
+shreyaofficial@gmail.com
+8747652634
+Smita Gupta
+Testing and Maintenance and launch.
+smita@gmail.com
+9748755213
+Days
+Deliverable
+Team Leader
+Deliverable Description
+9
+1
+Upama Lata
+Project Plan
+7
+2
+Upama Lata
+Requirements Specification
+9
+3
+Upama Lata
+Analysis
+13
+4
+Prateek Kalwar
+Architecture Specification
+9
+5
+Prateek Kalwar
+Component/Object Specification
+14
+6
+Shreya Singh
+Source Code and design
+7
+7
+Smita Gupta
+Test Plan
+5
+8
+Upama Lata
+Final Deliverable
+Organizational Boundaries and Interfaces
+Team members will be responsible for coordinating project activities, meetings, progress updates, communication, and deliverables. The project interfaces include customer authentication, music catalog management, music search and browsing, shopping cart management, order management, payment processing, music delivery, and administrative management.
+The system will interact with a database management system and an external payment gateway. Responsibilities will be distributed among team members while maintaining shared accountability for the security, accuracy, and reliability of the system.
+Project Responsibilities
+The project team is responsible for the successful development and delivery of the Online Music Store Management System. Tasks will be assigned according to the expertise and responsibilities of each team member. Project Plan – Whole Team
+Requirements Specification – Business Analyst
+Analysis – Business Analyst and System Designer
+Architecture Specification – System Designer
+Component/Object Specification – System Designer and Software Developer
+Source Code – Software Developer
+Test Plan – Quality Assurance Engineer
+Final Deliverable – Entire Team
+Name
+Organization/
+Position
+Role/Responsibilities
+Prateek Kalwar
+OMSMS Project Manager
+Managing and leading the project team.
+Developing and maintaining a detailed project plan.
+Monitoring project progress and performance.
+Managing project evaluation and dissemination activities.
+Develop corrective actions when necessary.
+Upama Lata
+OMSMS Business Analyst
+Prepare reports on project plans, status, progress, risks, deadlines and resource requirements.
+Develop and perform work flow analysis to find out the difficulties in reaching goals.
+Provide project cost estimates.
+Shreya Singh
+OMSMS Full Stack Designer
+Propose effective design solutions to meet project goals.
+Prepare design layouts and sketches according to company design standards.
+Keeping of records and files.
+Smita Gupta
+OMSMS Testing, Maintenance and Deployment Engineer
+Preparing and executing software test cases.
+Identifying and reporting software defects.
+Verifying payment processing and music delivery.
+Maintaining testing and technical documentation.
+Managing system maintenance and deployment.
+Managerial Process
+Management Objectives and Priorities
+The main management objective is to deliver the Online Music Store Management System within the scheduled time and allocated budget while maintaining a high level of software quality, security, and reliability.
+The Project Manager and Quality Assurance Engineer will work together to monitor project progress and ensure that the system meets the defined requirements. Special attention will be given to secure payment processing, accurate order management, customer data protection, and authorized music delivery.
+Assumptions, Dependencies, and Constraints
+The following factors are considered during project planning and development:
+The proposed project team consists of four members.
+The estimated team effort is 4 members × 365 hours = 1,460 person-hours.
+The proposed project deadline is 8th February 2027.
+The final product demonstration is scheduled between 4th and 8th February 2027.
+Users are expected to have a stable internet connection and compatible devices.
+The system depends on the availability of the database server and payment gateway.
+Music files must be legally available for digital distribution.
+Development must be completed within the allocated budget and project duration.
+Weekends and institutional holidays will be considered while scheduling project activities.
+In case of insufficient development time, lower-priority features such as personalized recommendations and advanced analytics may be postponed. Core functionalities such as authentication, music search, shopping cart, order management, payment processing, and music delivery must remain the highest priorities.
+Risk Management
+This section mentions any potential risks for the project. Also, schedules or methods are defined to prevent or to reduce the risks as below:
+Technology risk
+People risk
+Financial risk
+Market risk
+Structure/process risk
+The following are the possible risks to be encountered during the development of the project and how they can be prevented.
+Miscommunication
+Prevention: Team members should not hesitate to ask and re‐ask questions if things are unclear. Team members should have a written copy of the tasks assigned to them every meeting.
+Correction: When it becomes clear that miscommunication is causing problems, the team members should gather in a meeting to clear things up.
+Time shortage
+Prevention: Care is taken to plan enough spare time.   Correction: When tasks fail to be finished in time or when they are finished earlier than planned the project planning is adjusted
+Illness or absence of team members
+Prevention: Team members should warn their team leader or the PM timely before a planned period of absence.
+Correction: Work can be taken over quickly by someone else or be distributed among the team members if a person gets ill.
+Monitoring and Controlling Mechanisms
+The monitoring of progress is done by the PM using the following means:
+Weekly project status meetings
+Shared document repository
+Project tracking by MS project plan
+Tracking utilizing baselines in MS project
+Technical Process
+Methods, Tools, and Techniques
+The project will be implemented utilizing V-model methodology, and tools such as Dreamweaver, Microsoft Project, Star UML, Java, MySQL, QTP, and Load Runner will be utilized. The risks for each category are listed to complete the project successfully. For each risk, a description, a probability of occurrence, the associated action and the impact of the risk are given.
+Software Documentation
+Documentation such as Project Charter, Business Requirement Document, Functional Specification document, Cost Benefit Analysis, Technical Specification document, Detail Design Document, Test Plan, Implementation Plan, Detailed Project Report, and Benefit Realization document.
+Project Support Functions
+All project support documents will be completed in applicable phases.
+Work Elements, Schedule, and Budget
+The project includes all necessary resources, technologies, tools, and activities required for the analysis, design, implementation, testing, and deployment of the Online Music Store Management System.
+Project responsibilities will be distributed among team members according to their technical skills. Each development phase will be monitored and reviewed to ensure that the project is completed within the allocated time and budget.
+Budget and Resource Allocation
+Salary  80,000.00
+Office Operations/Supplies/Equipment/Consumables 40,000.00
+Miscellaneous    10,000.00
+Total                Rs. 130,000.00
+Schedule
