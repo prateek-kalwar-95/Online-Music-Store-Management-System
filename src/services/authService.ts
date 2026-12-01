@@ -7,6 +7,14 @@ export async function signInWithEmail(email: string, password: string) {
   return data;
 }
 
+export async function checkUsernameAvailable(username: string): Promise<boolean> {
+  const { data, error } = await supabase.rpc('check_username_available', {
+    p_username: username.trim(),
+  });
+  if (error) throw new Error(error.message);
+  return Boolean(data);
+}
+
 export async function registerCustomer(payload: {
   email: string;
   password: string;
@@ -14,14 +22,19 @@ export async function registerCustomer(payload: {
   username: string;
   phone?: string;
 }) {
+  const available = await checkUsernameAvailable(payload.username);
+  if (!available) {
+    throw new Error('This username is already taken. Please choose another username.');
+  }
+
   const { data, error } = await supabase.auth.signUp({
-    email: payload.email,
+    email: payload.email.trim(),
     password: payload.password,
     options: {
       data: {
-        full_name: payload.fullName,
-        username: payload.username,
-        phone: payload.phone || '',
+        full_name: payload.fullName.trim(),
+        username: payload.username.trim(),
+        phone: payload.phone?.trim() || '',
       },
     },
   });

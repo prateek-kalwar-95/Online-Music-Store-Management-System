@@ -6,6 +6,7 @@ import { z } from 'zod';
 import { toast } from 'sonner';
 import { Disc3, Loader2 } from 'lucide-react';
 import { registerCustomer } from '@/services/authService';
+import { useAuthStore } from '@/stores/authStore';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -32,11 +33,14 @@ type RegisterFormValues = z.infer<typeof registerSchema>;
 
 export function RegisterPage() {
   const navigate = useNavigate();
+  const setSession = useAuthStore((s) => s.setSession);
   const [submitting, setSubmitting] = useState(false);
+  const [registerError, setRegisterError] = useState<string | null>(null);
 
   const {
     register,
     handleSubmit,
+    setError,
     formState: { errors },
   } = useForm<RegisterFormValues>({
     resolver: zodResolver(registerSchema),
@@ -44,6 +48,7 @@ export function RegisterPage() {
 
   const onSubmit = async (values: RegisterFormValues) => {
     setSubmitting(true);
+    setRegisterError(null);
     try {
       const data = await registerCustomer({
         email: values.email,
@@ -54,6 +59,7 @@ export function RegisterPage() {
       });
 
       if (data.session) {
+        await setSession(data.session);
         toast.success('Account created! Welcome to MusicVault.');
         navigate('/', { replace: true });
       } else {
@@ -61,7 +67,12 @@ export function RegisterPage() {
         navigate('/login', { replace: true });
       }
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : 'Registration failed');
+      const msg = err instanceof Error ? err.message : 'Registration failed';
+      if (msg.toLowerCase().includes('username')) {
+        setError('username', { message: msg });
+      }
+      setRegisterError(msg);
+      toast.error(msg);
     } finally {
       setSubmitting(false);
     }
@@ -80,6 +91,11 @@ export function RegisterPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
+          {registerError && (
+            <div className="mb-4 rounded-lg border border-red-500/40 bg-red-950/50 px-3 py-2.5 text-xs text-red-200">
+              {registerError}
+            </div>
+          )}
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <div className="space-y-1.5">
               <Label htmlFor="fullName">Full Name</Label>
